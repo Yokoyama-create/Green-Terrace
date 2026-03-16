@@ -1,0 +1,235 @@
+/* リセットと基本設定 */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Helvetica Neue", Arial, sans-serif; }
+
+body {
+  /* 爽やかなグリーンの背景 */
+  background-color: #e8f5e9; 
+  color: #2e4d35; /* 深緑系の文字色 */
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 木々が揺れるような木漏れ日効果（背景） */
+.bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -2;
+  animation: swayBackground 15s ease-in-out infinite alternate;
+}
+.shape1 {
+  top: -10%; left: -10%; width: 60vw; height: 60vw;
+  background: rgba(168, 230, 207, 0.8);
+}
+.shape2 {
+  bottom: -10%; right: -10%; width: 50vw; height: 50vw;
+  background: rgba(220, 237, 193, 0.7);
+  animation-delay: -5s;
+}
+@keyframes swayBackground {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(30px, 20px); }
+}
+
+/* 舞い散る葉っぱのデザイン */
+#leaf-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: -1; overflow: hidden;
+}
+.leaf {
+  position: absolute;
+  top: -20px;
+  width: 15px; height: 15px;
+  background-color: rgba(129, 199, 132, 0.6);
+  border-radius: 0 15px 0 15px; /* 葉っぱの形 */
+  animation: fall linear infinite, flutter ease-in-out infinite alternate;
+}
+@keyframes fall {
+  to { top: 110vh; }
+}
+@keyframes flutter {
+  0% { transform: translateX(0) rotate(0deg); }
+  100% { transform: translateX(30px) rotate(45deg); }
+}
+
+/* 共通コンテナ */
+.container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+header { text-align: center; margin-bottom: 40px; }
+header h1 { font-size: 2.5rem; letter-spacing: 0.05em; color: #1b3a24; }
+
+/* リンクを装飾なしのブロックにする */
+a.card-link { text-decoration: none; color: inherit; display: block; }
+
+/* Glassmorphism カードの基本スタイル */
+.glass-card {
+  background: rgba(255, 255, 255, 0.4); /* 白っぽく透明感のあるすりガラス */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+a.glass-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* トップページのカードサイズ調整 */
+.main-card { min-height: 400px; display: flex; flex-direction: column; }
+.sub-card { min-height: 200px; } /* メインの半分の高さ */
+.contact-card { min-height: 150px; }
+
+/* お部屋一覧：縦に4つ並べる設定 */
+.rooms-grid {
+  display: flex;
+  flex-direction: column; /* 縦並び */
+  gap: 40px; /* カード同士の隙間を広げてゆとりを出す */
+}
+
+/* カードのサイズ調整（縦2.5倍、横幅いっぱい） */
+.rooms-grid .glass-card {
+  min-height: 500px; /* 縦の長さを大きく確保 */
+  width: 100%;
+}
+
+.rooms-grid .gallery-image {
+  height: 350px; /* 写真自体の高さもアップ */
+  cursor: zoom-in; /* クリックできることがわかるアイコンに */
+}
+
+/* モーダル基本（既存のを上書き） */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.9);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+}
+
+/* 拡大画像 */
+.modal-content {
+  max-width: 85%;
+  max-height: 80%;
+  object-fit: contain;
+  border-radius: 8px;
+  animation: zoomIn 0.3s ease;
+}
+
+/* 閉じるボタン（右上） */
+.modal-close {
+  position: absolute;
+  top: 30px; right: 40px;
+  color: #fff;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 2100;
+}
+
+/* 左右ボタン */
+.modal-prev, .modal-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 40px;
+  padding: 20px;
+  cursor: pointer;
+  user-select: none;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  margin: 0 10px;
+  transition: 0.3s;
+}
+.modal-prev:hover, .modal-next:hover { background: rgba(255,255,255,0.3); }
+.modal-prev { left: 20px; }
+.modal-next { right: 20px; }
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 画像プレースホルダー */
+.image-placeholder {
+  width: 100%; height: 200px;
+  background: rgba(46, 77, 53, 0.1);
+  border-radius: 12px;
+  display: flex; justify-content: center; align-items: center;
+  margin-bottom: 15px; color: #5a7d64; font-size: 0.9rem;
+}
+.main-card .image-placeholder { flex-grow: 1; height: 300px; }
+
+/* 挿入した画像用のスタイル */
+.card-image {
+  width: 100%;
+  height: 200px; /* サブカード用の基本の高さ */
+  object-fit: cover; /* 縦横比を崩さずに、枠内を綺麗に埋め尽くす魔法のプロパティ */
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+/* トップページのメインカード（一番大きいカード）用の高さ調整 */
+.main-card .card-image {
+  flex-grow: 1;
+  height: 300px;
+}
+
+/* 戻るボタンなど */
+.back-btn {
+  display: inline-block; padding: 10px 20px; margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.5); border-radius: 20px;
+  text-decoration: none; color: #2e4d35; font-weight: bold;
+}
+
+/* アニメーション */
+.fade-in-up { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.fade-in-up.is-visible { opacity: 1; transform: translateY(0); }
+
+/* トップページの2枚分割画像 */
+.split-image-container {
+  display: flex;
+  gap: 15px; /* 画像と画像の間の隙間 */
+  flex-grow: 1;
+  height: 300px;
+  margin-bottom: 15px;
+}
+.half-image {
+  width: 50%; /* 半分ずつにする */
+  height: 100%;
+  margin-bottom: 0; /* 元のcard-imageの余白を打ち消す */
+}
+
+/* 横スワイプギャラリー */
+.swipe-gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory; /* ピタッと止まるスワイプ挙動 */
+  gap: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  -webkit-overflow-scrolling: touch; /* スマホでの滑らかなスクロール */
+  scrollbar-width: none; /* Firefox用：スクロールバーを隠す */
+}
+/* Chrome/Safari用：スクロールバーを隠す（デザインをスッキリさせるため） */
+.swipe-gallery::-webkit-scrollbar {
+  display: none; 
+}
+
+.gallery-image {
+  flex: 0 0 85%; /* あえて85%にして、右に次の写真がチラッと見えるようにする（スワイプできることを伝えるテクニック） */
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  scroll-snap-align: center; /* 中央でピタッと止まる */
+}
